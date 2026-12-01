@@ -20,7 +20,7 @@ class Router extends Controller
     public function process(array $args = []): int
     {
         if (empty($args) || empty($args[0])) {
-            throw new BadMethodCallException("No URL to process was provided", 500003);
+            throw new BadMethodCallException("Nebylo poskytnuté žádné URL ke zpracování.", 500003);
         }
 
         $url = array_shift($args);
