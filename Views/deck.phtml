@@ -1,11 +1,16 @@
 <?php if (isset($deck_uploadAction)) : ?>
     <div style="border: 1px solid black; background-color:lightskyblue; padding: 8px;">
-        <p><strong>Balíček byl úspěšně <?= $deck_uploadAction ?>.</strong></p>
+        <p><strong>Balíček byl úspěšně <?= match($deck_uploadAction) {
+            'uploaded' => 'nahrán',
+            'updated' => 'aktualizován',
+            'patched' => 'upraven',
+            'linked' => 'prolinkován'
+        } ?>.</strong></p>
         <p>Je načase sdílet jej s ostatními, stačí jím poslat následující odkaz:<br><code style="white-space: normal; background-color: #ddd; color: #222; padding: 4px;"><?= $deck_shareLink ?></code></p>
-        <?php if ($deck_uploadAction === 'prolinkován') : ?>
+        <?php if ($deck_uploadAction === 'linked') : ?>
             <p>
                 Pokud chceš obejít přesměrování, můžeš také prostě sdílet odkaz, který jsi zadával/a v předchozím kroku.
-                Takový postup ale obejde i nutnost znalosti přístupového kódu, pokudj is balíček nenastavil/a jako veřejný.
+                Takový postup ale obejde i nutnost znalosti přístupového kódu, pokud jsi balíček nenastavil/a jako veřejný.
             </p>
         <?php elseif ($deck_uploadAction === 'aktualizován') : ?>
             <p>
@@ -28,7 +33,7 @@
     </div>
 <?php endif ?>
 
-<?php if ($deck_uploadAction === 'prolinkován') : ?>
+<?php if (isset($deck_uploadAction) && $deck_uploadAction === 'linked') : ?>
     <p>Po kliknutí na název tohoto balíčku v seznamu balíčků budou uživatelé předměrování na:</p>
     <a href="<?= $deck_detailsLink ?>"><?= $deck_detailsLink ?></a>
 <?php else : ?>

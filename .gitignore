@@ -3,3 +3,4 @@ local/*
 decks/*.apkg
 stats/*
 public/img/categories/*.svg
+cacert.pem
