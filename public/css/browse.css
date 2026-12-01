@@ -16,7 +16,6 @@ th, td {
     flex-direction: column;
     justify-content: space-between;
     width: 10.5rem;
-    font-size: 1.5rem;
     text-align: center;
     margin: 8px;
     background-repeat: no-repeat!important;
@@ -33,7 +32,6 @@ th, td {
 
 .category-box>p:last-child {
     margin-bottom: 4px;
-    font-size: 1rem;
 }
 
 .plain-link {

@@ -1,11 +1,16 @@
 <?php if (isset($deck_uploadAction)) : ?>
     <div style="border: 1px solid black; background-color:lightskyblue; padding: 8px;">
-        <p><strong>Package has successfully been <?= $deck_uploadAction ?>.</strong></p>
-        <p>Time to share it with others, just send them the following link:<br><code style="white-space: normal; background-color: #ddd; color: #222; padding: 4px;"><?= $deck_shareLink ?></code></p>
+        <p><strong>Balíček byl úspěšně <?= match($deck_uploadAction) {
+            'uploaded' => 'nahrán',
+            'updated' => 'aktualizován',
+            'patched' => 'upraven',
+            'linked' => 'prolinkován'
+        } ?>.</strong></p>
+        <p>Je načase sdílet jej s ostatními, stačí jím poslat následující odkaz:<br><code style="white-space: normal; background-color: #ddd; color: #222; padding: 4px;"><?= $deck_shareLink ?></code></p>
         <?php if ($deck_uploadAction === 'linked') : ?>
             <p>
-                To bypass redirection, you can also share the link you entered the previous step. That will also bypass
-                private deck protection, if you didn't set this deck as public.
+                Pokud chceš obejít přesměrování, můžeš také prostě sdílet odkaz, který jsi zadával/a v předchozím kroku.
+                Takový postup ale obejde i nutnost znalosti přístupového kódu, pokud jsi balíček nenastavil/a jako veřejný.
             </p>
         <?php elseif ($deck_uploadAction === 'updated') : ?>
             <p>
@@ -29,8 +34,8 @@
     </div>
 <?php endif ?>
 
-<?php if ($deck_uploadAction === 'linked') : ?>
-    <p>Upon choosing this deck from the list, users will be redirected to:</p>
+<?php if (isset($deck_uploadAction) && $deck_uploadAction === 'linked') : ?>
+    <p>Po kliknutí na název tohoto balíčku v seznamu balíčků budou uživatelé předměrování na:</p>
     <a href="<?= $deck_detailsLink ?>"><?= $deck_detailsLink ?></a>
 <?php else : ?>
     <p>To download new version of this Anki deck, click the button below.</p>

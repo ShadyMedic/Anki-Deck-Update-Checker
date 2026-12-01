@@ -90,7 +90,7 @@ class Router extends Controller
     {
         $routes = parse_ini_file('routes.ini', true);
         if (!isset($routes["Routes"][$path])) {
-            throw new UnexpectedValueException("The given URL wasn't found in the configuration.", 404000);
+            throw new UnexpectedValueException("Daná URL ($path) nebyla nalezena v konfiguraci.", 404000);
         }
         return $routes["Routes"][$path];
     }
